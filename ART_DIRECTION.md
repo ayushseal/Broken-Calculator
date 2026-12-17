@@ -1,35 +1,42 @@
-# ART DIRECTION — THE BROKEN CALCULATOR: DADU'S LAST TEST
+# ART DIRECTION — THE BROKEN CALCULATOR
 
-## 1. Visual Pillar
-**Stylized Low-Poly Nostalgia:** Clean, readable silhouettes with slightly exaggerated cartoon proportions, tactile vintage plastics, warm Indian afternoon sunlight, and zero photorealism. Visual consistency and UI/keypad readability always take priority over polygon count.
+## Active direction (2026-12-18)
 
----
+The user's realism brief supersedes the former stylized low-poly direction.
+Target a believable, lived-in Bengali middle-class household in warm afternoon light.
+Photorealism is an aspirational target, not a description of the current game.
+Keep the playable game as a fallback while validating assets in
+`scenes/feasibility/realism_lab.tscn`.
 
-## 2. Colour Palette
-| Role | Colour Name | Hex | Usage |
-|---|---|---|---|
-| **Primary Accent** | Mustard Yellow | `#D9A441` | Curtains, cushions, sticky notes, highlight cues |
-| **Primary Wood** | Walnut Brown | `#5C3A21` | Dadu's desk, bookshelf, furniture frames, doors |
-| **Secondary Accent** | Faded Green | `#6E8B74` | Walls, vintage tins, chalkboard/notebook accents |
-| **Highlight / Base** | Warm Cream | `#F2E8CF` | Plaster walls, paper, shirt accents, light bounce |
-| **Neutral / Metal** | Muted Grey | `#8D99AE` | Calculator casing, fan blades, metal trim |
-| **Dark Contrast** | Dark Vintage Plastic | `#2B2D42` | Keypad base, TV/cassette casing, dark keycaps |
-| **LCD Backlight** | Sickly Olive LCD | `#9BA88D` | Calculator display background (`#1F241C` segments) |
+## Characters and environment
 
----
+- Use authored or licensed skinned human meshes; never construct final humans from primitives.
+- The Heir and Baba need distinct fictional identities, natural anatomy, separate eyes/hair,
+  fabric and skin response, articulated fingers, and expressive animation.
+- A generic downloaded adult proves import feasibility only. It is not an approved Bengali
+  protagonist or father and must not be silently promoted to either role.
+- Prioritize one room, correctly scaled furniture, plaster, natural curtains, wood grain,
+  and purposeful everyday clutter. Keep mustard, faded green, cream, and walnut as accents.
+- Existing block characters, slab furniture and blank portrait remain legacy placeholders.
 
-## 3. Lighting & Atmosphere
-- **Time of Day:** Late Indian afternoon ("Golden Hour" through shuttered windows).
-- **Key Light:** Warm `DirectionalLight3D` (`#FFD89B`, soft shadows enabled) angled through the window.
-- **Environment:** `WorldEnvironment` with `ProceduralSkyMaterial` + `TONE_MAPPER_AGX` to prevent blown-out cream highlights.
-- **Atmosphere:** Subtle floating dust motes (`GPUParticles3D` in Phase 3) and slow-spinning ceiling fan casting gentle moving shadows.
-- **Final Exam Mood Shift:** Cooler dusk ambient (`#4A5568`), warm focused `SpotLight3D` over the desk.
+## Technical frame
 
----
+Godot 4.6.3, one unit per metre, 1280x720 initial performance target on Intel Iris Xe / 8 GB RAM.
+Start with 1K environment textures and 2K character textures. Verify actual files, not catalogue
+claims. Generate import LODs; high-resolution source meshes still need authoring optimization.
+Use glTF/GLB with documented sources and offline runtime dependencies only.
 
-## 4. Scale, Proportions & Technical Frame
-- **World Units:** 1 Godot unit = 1 meter.
-- **Character Height:** ~1.75 m (Heir), ~1.78 m (Baba).
-- **Desk Height:** 0.76 m; **Calculator Footprint:** ~0.26 m × 0.36 m (slightly oversized hero scale so physical keys and LCD remain crisp in 3D close-up).
-- **Shading:** `StandardMaterial3D` with `roughness` 0.65–0.90 for matte wood/plaster/cloth, `0.35–0.45` for vintage plastic keycaps.
-- **Greybox Rule (Phase 2):** Use native Godot primitive meshes (`BoxMesh`, `CylinderMesh`, `CapsuleMesh`) with the exact palette above so greybox scenes already test value contrast and readability.
+AgX tonemapping, motivated warm key light, restrained cool ambient fill, selective SSAO.
+The feasibility lighting uses an explicitly named bounce approximation; it is not baked GI.
+Evaluate LightmapGI after finalizing architecture and UV2. Do not enable SDFGI, SSR and
+volumetrics together on this hardware. No blur or bloom to hide asset defects.
+
+## Acceptance
+
+Inspect actual Godot room, face, front/rear, furniture, calculator and motion captures.
+Check skin weights, foot contact, animation speed, hands, scale, collision and memory.
+Record licensing and AI provenance in ASSET_MANIFEST.md. No purchase, subscription or large
+installation without approval. The user confirmed no event-specific restrictions and
+permits licensed third-party and AI-assisted assets.
+
+The baseline art is recoverable in Git commit `3a79653`.

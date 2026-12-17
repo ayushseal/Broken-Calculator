@@ -2,6 +2,25 @@
 
 All assets must have documented origin, licence, and approval status. No unlicensed third-party assets or external runtime dependencies are permitted.
 
+## Realism feasibility revision — 2026-12-18
+
+The earlier `production` labels below describe the old stylized milestone. The old human
+models and room are **legacy placeholders**, not accepted production art under the new brief.
+All new feasibility assets are excluded from the shipping export preset. The main game retains
+the original art until a full character replacement passes its quality gates.
+
+| Asset | Local path | Source / creator | Licence / provenance | Current acceptance |
+|---|---|---|---|---|
+| Casual adult rigged candidate | `assets/feasibility/character/man-in-t-shirt-rigged.glb` | [Grab3D](https://grab3d.com/models/characters/man-in-t-shirt/) | CC0; Meshy-generated base/textures, provider cleanup in Blender; local LICENSE.txt and source-manifest.json | Imported and rendered; 24 bones, walk/run, 300,000 source triangles, three 2048px textures. Not approved as Heir/Baba: no finger or facial rig, generic identity, close-up quality insufficient. |
+| Painted Wooden Chair 02 | `assets/feasibility/painted_chair/` | [Poly Haven / Kirill Sannikov](https://polyhaven.com/a/painted_wooden_chair_02) | [CC0](https://polyhaven.com/license); source metadata in docs/feasibility/painted-chair-files.json | Household candidate, glTF + binary + diffuse / OpenGL normal / packed AO-rough-metal textures. 1K download variant. |
+| Wooden Chair 01 | `assets/feasibility/chair/` | [Poly Haven / Jake Mobley](https://polyhaven.com/a/WoodenChair_01) | CC0; source metadata in docs/feasibility/chair-files.json | Rejected for household use after in-engine review: 2.3m tall Gothic chair. Retained only as an excluded import sample. |
+| Lighting experiment | `scripts/feasibility/realism_lab.gd` | Original project code | Original | AgX, restrained SSAO, warm spotlight approximating window bounce; no baked or dynamic GI claimed. |
+| GPU captures and measurement harness | `tests/capture_feasibility.gd`, `docs/feasibility/` | Actual Godot Forward+ framebuffer and wall-clock measurements | Original captures containing the CC0 candidate assets | Evidence only; excluded from export. |
+
+Character SHA-256: `fd28741177f5dda9942aa444b3035d11d07d80f7b70044445ececb1586d98d5f`.
+User confirmed licensed third-party and AI-assisted assets are allowed, with no event restrictions.
+No files were purchased and no runtime network calls were added.
+
 ## Status Legend
 - `greybox`: Godot primitive placeholder in active use.
 - `concept`: Concept reference sheet (not shipped in runtime `.pck`).

@@ -2,7 +2,7 @@
 
 **Tagline:** *You inherited his calculator. Now survive his mathematics.*  
 **Engine:** Godot 4.x (GDScript 2.0, Forward+/Compatibility-safe materials)  
-**Genre:** Stylized 3D Comedy Puzzle-Adventure  
+**Genre:** Realistic 3D Comedy Puzzle-Adventure (visual overhaul in feasibility)  
 **Target Platform:** Offline Desktop (Windows / Linux / macOS)
 
 ---

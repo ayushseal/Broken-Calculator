@@ -10,7 +10,7 @@ Before writing or modifying game code, scenes, or assets, **always read the `rou
 - **Separation of Concerns:** Keep puzzle logic (`res://scripts/puzzle/`), dialogue data (`res://scripts/dialogue/`), player/camera (`res://scripts/player/`), and UI (`res://scenes/ui/`) decoupled via typed signals.
 
 ## 3. Art & Asset Rules
-- Follow `ART_DIRECTION.md` (stylized low-poly, warm Indian household palette, AgX tonemapping).
+- Follow `ART_DIRECTION.md` (realistic Bengali household, licensed production meshes, warm afternoon light, AgX tonemapping; supersedes the former low-poly direction).
 - Record every asset in `ASSET_MANIFEST.md` with source and licence before shipping.
 - Do not generate large batches of assets before validating the hero style in-engine.
 
