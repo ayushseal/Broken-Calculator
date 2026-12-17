@@ -1,0 +1,183 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/props/calculator_3d.gd" id="1_calc"]
+[ext_resource type="Script" path="res://scripts/props/calculator_lcd_display.gd" id="2_lcd_ui"]
+[ext_resource type="Shader" path="res://assets/shaders/worn_plastic.gdshader" id="3_plastic_shd"]
+[ext_resource type="Shader" path="res://assets/shaders/lcd_screen.gdshader" id="4_lcd_shd"]
+[ext_resource type="Texture2D" path="res://assets/textures/calc_wear_detail.png" id="5_wear_tex"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_casing"]
+shader = ExtResource("3_plastic_shd")
+shader_parameter/base_tint = Color(0.580392, 0.611765, 0.67451, 1)
+shader_parameter/wear_tex = ExtResource("5_wear_tex")
+shader_parameter/wear_strength = 0.35
+shader_parameter/uv_scale = 2.5
+shader_parameter/roughness_base = 0.54
+shader_parameter/metallic_base = 0.04
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lcd"]
+shader = ExtResource("4_lcd_shd")
+shader_parameter/glitch_amount = 0.0
+shader_parameter/grid_strength = 0.07
+
+[sub_resource type="QuadMesh" id="QuadMesh_lcd"]
+size = Vector2(0.214, 0.060)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bezel"]
+albedo_color = Color(0.145098, 0.156863, 0.196078, 1)
+roughness = 0.48
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tray"]
+albedo_color = Color(0.215686, 0.235294, 0.286275, 1)
+roughness = 0.65
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_spark"]
+albedo_color = Color(0.55, 0.92, 1, 1)
+emission_enabled = true
+emission = Color(0.45, 0.88, 1, 1)
+emission_energy_multiplier = 2.4
+
+[sub_resource type="BoxMesh" id="BoxMesh_spark"]
+material = SubResource("StandardMaterial3D_spark")
+size = Vector3(0.008, 0.008, 0.008)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gold_spark"]
+albedo_color = Color(0.95, 0.78, 0.28, 1)
+emission_enabled = true
+emission = Color(0.95, 0.75, 0.22, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_gold_spark"]
+material = SubResource("StandardMaterial3D_gold_spark")
+size = Vector3(0.009, 0.009, 0.009)
+
+[node name="Calculator3D" type="Node3D"]
+script = ExtResource("1_calc")
+
+[node name="BodyPivot" type="Node3D" parent="."]
+
+[node name="CasingMesh" type="MeshInstance3D" parent="BodyPivot"]
+material_override = SubResource("ShaderMaterial_casing")
+
+[node name="FeetRoot" type="Node3D" parent="BodyPivot"]
+
+[node name="DeckMount" type="Node3D" parent="BodyPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.99797, -0.06369, 0, 0.06369, 0.99797, 0, 0.044, 0)
+
+[node name="NameplateLabel" type="Label3D" parent="BodyPivot/DeckMount"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, -0.072, 0.002, -0.158)
+pixel_size = 0.0009
+modulate = Color(0.18, 0.2, 0.24, 1)
+text = "DADU-84"
+font_size = 22
+outline_size = 0
+
+[node name="SolarBezel" type="MeshInstance3D" parent="BodyPivot/DeckMount"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.060, 0.002, -0.158)
+material_override = SubResource("StandardMaterial3D_bezel")
+
+[node name="SolarCellsRoot" type="Node3D" parent="BodyPivot/DeckMount/SolarBezel"]
+
+[node name="LCDBezel" type="MeshInstance3D" parent="BodyPivot/DeckMount"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.002, -0.104)
+material_override = SubResource("StandardMaterial3D_bezel")
+
+[node name="LCDScreen" type="MeshInstance3D" parent="BodyPivot/DeckMount"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0.0065, -0.104)
+mesh = SubResource("QuadMesh_lcd")
+material_override = SubResource("ShaderMaterial_lcd")
+
+[node name="KeypadTray" type="MeshInstance3D" parent="BodyPivot/DeckMount"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.001, 0.068)
+material_override = SubResource("StandardMaterial3D_tray")
+
+[node name="KeysRoot" type="Node3D" parent="BodyPivot/DeckMount"]
+
+[node name="ErrorSparks" type="CPUParticles3D" parent="BodyPivot/DeckMount"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.018, -0.095)
+emitting = false
+amount = 14
+lifetime = 0.45
+one_shot = true
+explosiveness = 0.95
+mesh = SubResource("BoxMesh_spark")
+direction = Vector3(0, 1, 0)
+spread = 70.0
+initial_velocity_min = 0.35
+initial_velocity_max = 0.95
+
+[node name="VictorySparkles" type="CPUParticles3D" parent="BodyPivot/DeckMount"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.018, -0.095)
+emitting = false
+amount = 18
+lifetime = 0.75
+one_shot = true
+explosiveness = 0.9
+mesh = SubResource("BoxMesh_gold_spark")
+direction = Vector3(0, 1, 0)
+spread = 65.0
+initial_velocity_min = 0.45
+initial_velocity_max = 1.15
+
+[node name="LCDViewport" type="SubViewport" parent="."]
+disable_3d = true
+size = Vector2i(512, 144)
+render_target_update_mode = 4
+
+[node name="LCDDisplay" type="Control" parent="LCDViewport"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_lcd_ui")
+
+[node name="Background" type="ColorRect" parent="LCDViewport/LCDDisplay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.607843, 0.658824, 0.552941, 1)
+
+[node name="HBox" type="HBoxContainer" parent="LCDViewport/LCDDisplay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = 10.0
+offset_right = -14.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="FaceRect" type="TextureRect" parent="LCDViewport/LCDDisplay/HBox"]
+custom_minimum_size = Vector2(104, 104)
+layout_mode = 2
+size_flags_vertical = 4
+texture_filter = 1
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RightVBox" type="VBoxContainer" parent="LCDViewport/LCDDisplay/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+theme_override_constants/separation = 2
+
+[node name="StatusLabel" type="Label" parent="LCDViewport/LCDDisplay/HBox/RightVBox"]
+layout_mode = 2
+text = "DADU-84"
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 2
+
+[node name="MainLabel" type="Label" parent="LCDViewport/LCDDisplay/HBox/RightVBox"]
+layout_mode = 2
+text = "0"
+theme_override_font_sizes/font_size = 56
+horizontal_alignment = 2
+clip_text = true

@@ -1,0 +1,287 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/game_hud.gd" id="1_hud"]
+
+[node name="GameHUD" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_hud")
+
+[node name="RootControl" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopBar" type="PanelContainer" parent="RootControl"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = -16.0
+offset_bottom = 58.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="HBox" type="HBoxContainer" parent="RootControl/TopBar"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="StageLabel" type="Label" parent="RootControl/TopBar/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Stage 1: The First Impression"
+
+[node name="TargetLabel" type="Label" parent="RootControl/TopBar/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Target: 18"
+
+[node name="AttemptsLabel" type="Label" parent="RootControl/TopBar/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Attempts: 5"
+
+[node name="TimerLabel" type="Label" parent="RootControl/TopBar/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Timer: --"
+
+[node name="ScoreLabel" type="Label" parent="RootControl/TopBar/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Score: 0"
+
+[node name="CluePanel" type="PanelContainer" parent="RootControl"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -380.0
+offset_top = 74.0
+offset_right = -16.0
+offset_bottom = 268.0
+grow_horizontal = 0
+
+[node name="ClueVBox" type="VBoxContainer" parent="RootControl/CluePanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ClueHeader" type="Label" parent="RootControl/CluePanel/ClueVBox"]
+layout_mode = 2
+text = "Dadu's Notes (Tip: Try '7=' to test 1 key!)"
+autowrap_mode = 3
+
+[node name="ClueLabel" type="Label" parent="RootControl/CluePanel/ClueVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Dadu's Notes"
+autowrap_mode = 3
+
+[node name="LastTryLabel" type="Label" parent="RootControl/CluePanel/ClueVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = ""
+autowrap_mode = 3
+
+[node name="EndingPanel" type="PanelContainer" parent="RootControl"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = -130.0
+offset_right = 240.0
+offset_bottom = 130.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="RootControl/EndingPanel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="EndingLabel" type="Label" parent="RootControl/EndingPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "INHERITANCE EARNED!"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="PlayAgainButton" type="Button" parent="RootControl/EndingPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Play Again"
+
+[node name="PausePanel" type="PanelContainer" parent="RootControl"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -185.0
+offset_right = 200.0
+offset_bottom = 185.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="RootControl/PausePanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PauseTitle" type="Label" parent="RootControl/PausePanel/VBox"]
+layout_mode = 2
+text = "PAUSED — SETTINGS"
+horizontal_alignment = 1
+
+[node name="MasterLabel" type="Label" parent="RootControl/PausePanel/VBox"]
+layout_mode = 2
+text = "Master Volume"
+
+[node name="MasterSlider" type="HSlider" parent="RootControl/PausePanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="MusicLabel" type="Label" parent="RootControl/PausePanel/VBox"]
+layout_mode = 2
+text = "Music Volume"
+
+[node name="MusicSlider" type="HSlider" parent="RootControl/PausePanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="SFXLabel" type="Label" parent="RootControl/PausePanel/VBox"]
+layout_mode = 2
+text = "SFX Volume"
+
+[node name="SFXSlider" type="HSlider" parent="RootControl/PausePanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="VoiceLabel" type="Label" parent="RootControl/PausePanel/VBox"]
+layout_mode = 2
+text = "Voice Volume"
+
+[node name="VoiceSlider" type="HSlider" parent="RootControl/PausePanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="ReduceShakeCheck" type="CheckButton" parent="RootControl/PausePanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Reduce Calculator Shake"
+
+[node name="LanguageButton" type="Button" parent="RootControl/PausePanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Dialogue Language: English"
+
+[node name="ButtonsRow" type="HBoxContainer" parent="RootControl/PausePanel/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="ResumeButton" type="Button" parent="RootControl/PausePanel/VBox/ButtonsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Resume"
+
+[node name="PauseRestartButton" type="Button" parent="RootControl/PausePanel/VBox/ButtonsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Restart"
+
+[node name="TitleButton" type="Button" parent="RootControl/PausePanel/VBox/ButtonsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Title"
+
+[node name="QuitButton" type="Button" parent="RootControl/PausePanel/VBox/ButtonsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Quit"
+
+[node name="BottomArea" type="VBoxContainer" parent="RootControl"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -148.0
+offset_right = -24.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 8
+
+[node name="PromptLabel" type="Label" parent="RootControl/BottomArea"]
+unique_name_in_owner = true
+layout_mode = 2
+text = ""
+horizontal_alignment = 1
+
+[node name="CalcControlsBar" type="HBoxContainer" parent="RootControl/BottomArea"]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 16
+
+[node name="HintButton" type="Button" parent="RootControl/BottomArea/CalcControlsBar"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Hint (2)"
+
+[node name="NextStageButton" type="Button" parent="RootControl/BottomArea/CalcControlsBar"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+focus_mode = 0
+text = "Next Stage ->"
+
+[node name="RestartButton" type="Button" parent="RootControl/BottomArea/CalcControlsBar"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Restart Puzzle"
+
+[node name="LeaveButton" type="Button" parent="RootControl/BottomArea/CalcControlsBar"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Leave Desk (Esc)"
+
+[node name="DialoguePanel" type="PanelContainer" parent="RootControl/BottomArea"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="DialogueLabel" type="Label" parent="RootControl/BottomArea/DialoguePanel"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Baba: \"Show me what you can do.\""
+autowrap_mode = 3
