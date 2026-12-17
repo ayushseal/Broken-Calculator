@@ -1,0 +1,16 @@
+{
+	"draw_calls": 295.0,
+	"gpu": "Intel(R) Iris(R) Xe Graphics",
+	"mean_fps": 57.9796302097838,
+	"mean_ms": 17.2474366666667,
+	"median_ms": 16.538,
+	"note": "Wall-clock presentation intervals, stationary camera, vsync default; not GPU-only time.",
+	"p95_ms": 21.309,
+	"primitives": 158188.0,
+	"renderer": "forward_plus",
+	"resolution": "1280x720",
+	"samples": 300,
+	"variant": "realism",
+	"video_memory_bytes": 317046080.0,
+	"warmup_frames": 120
+}

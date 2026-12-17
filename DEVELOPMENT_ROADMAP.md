@@ -1,5 +1,15 @@
 # DEVELOPMENT ROADMAP — THE BROKEN CALCULATOR: DADU'S LAST TEST
 
+## Active realism overhaul — 2026-12-18
+
+The milestone history below predates the user's new realism brief. See
+[the feasibility report](docs/feasibility/REPORT.md) for current evidence and priorities.
+Real rigged character and PBR chair import, actual GPU screenshots, lighting experiment,
+performance measurements and regression checks are implemented in an isolated lab.
+Production character identity, facial/finger rigs, foot contact, room replacement and
+cinematic integration are still outstanding. Do not treat legacy production labels as
+approval against the new photorealism target.
+
 ## Phase 1: Pre-Production (Current — Complete)
 - [x] Tooling & skill audit
 - [x] Core design, art direction, audio, puzzle, and asset documentation
