@@ -1,4 +1,5 @@
 extends Node3D
+@export var hero_corner_enabled: bool = true
 ## Main Living Room controller: exploration, calculator focus, 5-stage progression, Final Exam lighting, and Study door.
 
 @onready var player: PlayerController = $Player
@@ -35,6 +36,10 @@ var _cam_tween: Tween = null
 
 
 func _ready() -> void:
+	if hero_corner_enabled and not OS.get_cmdline_user_args().has("legacy_visuals"):
+		var corner: Node3D = preload("res://scripts/world/hero_corner.gd").new()
+		corner.name = "HeroCorner"
+		add_child(corner)
 	_calc_rest_transform = calc_focus_camera.global_transform
 	_baba_base_rot_y = baba_visual.rotation.y
 	calculator_3d.bind_engine(calculator_engine)
@@ -206,6 +211,7 @@ func _enter_calculator_mode() -> void:
 func _exit_calculator_mode() -> void:
 	_in_calculator_mode = false
 	hud.set_calculator_mode(false)
+	hud.set_prompt("")
 	hud.hide_clues()
 	if _cam_tween != null and _cam_tween.is_valid():
 		_cam_tween.kill()
@@ -325,6 +331,7 @@ func _on_challenge_started(puzzle: PuzzleData) -> void:
 	_apply_stage_atmosphere(puzzle.stage)
 	_refresh_hud_stats(puzzle)
 	if _in_calculator_mode:
+		hud.set_calculator_mode(true)
 		hud.show_clues(puzzle.clues)
 
 

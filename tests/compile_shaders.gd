@@ -3,6 +3,7 @@
 extends SceneTree
 
 const SHADERS: Array[String] = [
+	"res://assets/shaders/interior_paint.gdshader",
 	"res://assets/shaders/worn_plastic.gdshader",
 	"res://assets/shaders/lcd_screen.gdshader",
 ]

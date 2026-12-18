@@ -40,3 +40,11 @@ installation without approval. The user confirmed no event-specific restrictions
 permits licensed third-party and AI-assisted assets.
 
 The baseline art is recoverable in Git commit `3a79653`.
+
+## Playable corner checkpoint
+
+The active living room now uses the licensed table/chair and floor textures, softened plaster,
+original pleated curtains/window grille, and warm AgX lighting. This is a partial environment
+upgrade, not a claim of photorealism. The imported adult is explicitly temporary on the player
+controller; it has not been accepted as the Heir or Baba. Start with `-- legacy_visuals` to
+restore the old room and player appearance. The separate feasibility scene remains intact.

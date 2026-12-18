@@ -1,0 +1,16 @@
+{
+	"draw_calls_final": 422.0,
+	"duration_seconds": 28.034848,
+	"frames": 1672,
+	"gpu": "Intel(R) Iris(R) Xe Graphics",
+	"mean_fps": 60.491346752644,
+	"mean_ms": 16.5312900717703,
+	"note": "Debug runtime, three approach/focus/wrong-attempt/exit/walk/sprint loops; screenshot readbacks excluded; normalized 1.6/3.8m/s for both variants.",
+	"p95_ms": 18.31,
+	"p99_ms": 19.764,
+	"renderer": "forward_plus",
+	"resolution": "1280x720",
+	"variant": "legacy",
+	"video_memory_bytes": 214002240.0,
+	"vsync": 1
+}

@@ -6,8 +6,28 @@ All assets must have documented origin, licence, and approval status. No unlicen
 
 The earlier `production` labels below describe the old stylized milestone. The old human
 models and room are **legacy placeholders**, not accepted production art under the new brief.
-All new feasibility assets are excluded from the shipping export preset. The main game retains
-the original art until a full character replacement passes its quality gates.
+The playable-corner revision below supersedes the feasibility-only export decision for
+the casual adult and painted chair. They are now used in gameplay; the adult remains a
+temporary integration candidate, not an accepted protagonist. The rejected Gothic chair
+and feasibility scenes remain excluded. Original visuals remain available with `-- legacy_visuals`.
+
+## Playable corner revision — 2026-12-18
+
+| Asset / local path | Source / licence | Modifications and decision |
+|---|---|---|
+| `assets/hero_corner/wooden_table_02/` | [Poly Haven: Wooden Table 02](https://polyhaven.com/a/wooden_table_02), Serhii Khromov; [CC0](https://polyhaven.com/license) | glTF, binary and 1K diffuse/OpenGL-normal/ARM maps. Scaled in Godot to 1.60 × 0.76 × 0.85m, centred under the preserved calculator. Accepted for this playable corner. |
+| `assets/hero_corner/brown_floor_tiles/` | [Poly Haven: Brown Floor Tiles](https://polyhaven.com/a/brown_floor_tiles); CC0 | 1K diffuse, OpenGL normal, packed AO/roughness/metal. World triplanar mapping at 0.5 repeats/metre, normal strength 0.45. Accepted. |
+| `assets/hero_corner/painted_plaster_wall/` | [Poly Haven: Painted Plaster Wall](https://polyhaven.com/a/painted_plaster_wall); CC0 | 1K diffuse softened to 16% under warm cream paint by original `interior_paint.gdshader`. Downloaded normal/ARM retained but unused; raw weathering rejected for the interior. Accepted as subtle detail. |
+| `assets/feasibility/painted_chair/` | Poly Haven / Kirill Sannikov, CC0; source below | Now active beside the desk with simple collision and rotated placement; original mesh/maps unchanged. |
+| `assets/feasibility/character/man-in-t-shirt-rigged.glb` | Grab3D, CC0, AI-assisted provenance below | Now wrapped by `candidate_visual.gd` on the existing capsule controller. Source unchanged. Generated import LODs verified: 150000, 75000, 37500, 18750, 9374, 4686, 2342, 1170 triangles. LOD bias 0.5. Walk/run loops with speed scaling; static neutral hold for missing idle/reactions. Temporary only; foot sliding, generic identity, missing facial/finger articulation remain. |
+| Window frame/grille/sill, pleated curtains, skirting, notebook | Original project geometry in `scripts/world/hero_corner.gd`; original | Hand-authored procedural geometry, not downloaded. Static rough mustard fabric; layered notebook with native text. Original blank Dadu portrait and calculator-box placeholders remain. |
+| `assets/shaders/interior_paint.gdshader` | Original project shader | World-space triplanar diffuse detail; roughness 0.9. No displacement or wall normal mapping claimed. |
+| `docs/hero_corner/*.png` | Actual Godot framebuffer captures; original evidence containing credited CC0 assets | Gameplay, calculator, corner and movement evidence; excluded from export. |
+
+Poly Haven CC0 permits modification, commercial use and redistribution without required attribution.
+File metadata is retained in `docs/hero_corner/*-files.json`; licence evidence is also retained
+in `docs/feasibility/polyhaven-license.html`. No purchases or runtime network dependencies.
+No Blender cleanup, retargeting, facial rigging or foot IK was performed.
 
 | Asset | Local path | Source / creator | Licence / provenance | Current acceptance |
 |---|---|---|---|---|

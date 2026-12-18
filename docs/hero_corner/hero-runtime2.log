@@ -1,0 +1,10 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+Vulkan 1.4.323 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+
+HERO_CORNER_READY
+SCENE_READY: living_room
+ERROR: Route failed to enter calculator through E interaction
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/playable_corner_capture.gd:61)
+       [1] wait_seconds (res://tests/playable_corner_capture.gd:108)
